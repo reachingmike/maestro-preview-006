@@ -128,6 +128,23 @@ body { overflow: hidden; overscroll-behavior: none; }
 
 @media (max-height: 360px) { .wp:has(.coach.show) .brand { display: none; } }
 
+/* A window that isn't wide (desktop or split view; phones held upright get "Rotate to play"):
+   no side columns. Coaching above, buttons below, and the pitch takes the full width. */
+@media (max-aspect-ratio: 11/10) {
+  .wp, .wp.done { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .wp .info { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand head progress" "feedback feedback feedback"; align-items: center; padding: 6px 8px 2px; }
+  .wp .brand { grid-area: brand; } .wp .head { grid-area: head; } .wp .progress { grid-area: progress; }
+  .wp .feedback { grid-area: feedback; height: 58px; }
+  .wp .coach { max-width: 560px; }
+  .wp .legend { display: none; }
+  .wp .menu { left: auto; right: 6px; bottom: auto; top: 64px; }
+  .wp .controls { flex-direction: row; justify-content: center; position: relative; }
+  .wp .controls .sound { position: absolute; left: 4px; margin: 0; }
+  .wp .controls .retry { min-height: 56px; width: 150px; }
+  .wp.done { grid-template-rows: minmax(0, 1fr) auto; }
+  .wp .card { justify-self: center; width: min(440px, calc(100% - 12px)); max-height: 55vh; }
+}
+
 @media (min-width: 900px) and (min-height: 600px) {
   .wp .brand .word { font-size: 34px; } .wp .brand .tag { font-size: 10px; }
   .wp { --info: 160px; --rail: 104px; }
